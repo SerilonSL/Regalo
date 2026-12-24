@@ -1,0 +1,198 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Carta para Silvi</title><link rel="icon" type="image/svg+xml" href="img/icon.svg?v=2"></head><body>
+<meta name="claude:search" content="Una carta de Navidad animada de Axel para Silvi. Se toca el sobre, se da la vuelta, se quita el sello de cera, sale la carta y se despliega. Fondo nocturno con nieve y sobre rojo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=EB+Garamond:ital@0;1&display=swap">
+<style>
+/* Un sobre centrado en una noche nevada; al abrirse, la carta ocupa la página. Un solo tema nocturno. */
+:root{
+  color-scheme:dark;
+  --noche:#0f2a24; --noche2:#07130f;
+  --rojo:#a62b35; --rojo2:#8f222c; --rojo3:#6d1820;
+  --papel:#fbf5e8; --tinta:#33241f; --oro:#d9ae5f;
+  --script:'Dancing Script','Segoe Script',cursive;
+  --serif:'EB Garamond',Georgia,serif;
+}
+body{background:var(--noche2) radial-gradient(ellipse at 50% 0%,var(--noche),var(--noche2) 75%) fixed;color:var(--papel);font-family:var(--serif);min-height:100vh;overflow-x:hidden}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+#escena{min-height:92vh;min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;transition:opacity .5s}
+#sobre{--w:min(100%,440px);width:var(--w);aspect-ratio:3/2;position:relative;border:0;background:none;padding:0;cursor:pointer;perspective:1200px;font:inherit;color:inherit;transition:transform 1.2s ease;animation:flota 4s ease-in-out infinite}
+#sobre.activo{animation:none;cursor:default}
+#sobre:focus-visible{outline:2px solid var(--oro);outline-offset:8px}
+@keyframes flota{50%{transform:translateY(-8px)}}
+#giro{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.6,0,.3,1)}
+.volteando #giro{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.frente{background:var(--rojo);box-shadow:0 24px 50px #0008}
+.frente::before{content:"";position:absolute;inset:12px;border:1px solid var(--oro);border-radius:4px;opacity:.7}
+.para{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 clamp(34px,11vw,52px)/1.2 var(--script)}
+.para small{font:italic 18px var(--serif);color:#f3d9a8}
+.estampa{position:absolute;top:24px;right:24px;width:13%;background:var(--papel);padding:4px;border:2px dashed var(--rojo3)}
+.estampa svg{display:block;width:100%}
+.atras{transform:rotateY(180deg)}
+/* Tras el giro se quita la rotación para que las capas se ordenen bien */
+.volteado #giro{transition:none;transform:none}
+.volteado .frente{display:none}
+.volteado .atras{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}
+.fondo,.bolsillo,.solapa{position:absolute;inset:0}
+.fondo{background:var(--rojo3);border-radius:8px;box-shadow:0 24px 50px #0008}
+.cartita{position:absolute;left:6%;right:6%;top:8%;height:84%;background:var(--papel);border-radius:4px;z-index:2;transition:transform 1.2s cubic-bezier(.3,.7,.3,1);box-shadow:0 -4px 14px #0004}
+.cartita::before,.cartita::after{content:"";position:absolute;left:0;right:0;top:33%;height:1px;background:#0002}
+.cartita::after{top:66%}
+.bolsillo{z-index:3;border-radius:8px;overflow:hidden}
+.bolsillo i{position:absolute;inset:0}
+.bolsillo .izq{background:var(--rojo);clip-path:polygon(0 0,52% 55%,0 100%)}
+.bolsillo .der{background:var(--rojo);clip-path:polygon(100% 0,48% 55%,100% 100%)}
+.bolsillo .abajo{background:var(--rojo2);clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.solapa{z-index:4;height:58%;transform-origin:top;transition:transform 1s ease-in-out;filter:drop-shadow(0 3px 3px #0005)}
+.solapa i{position:absolute;inset:0;background:#b7343f;clip-path:polygon(0 0,100% 0,50% 100%)}
+.abierto .solapa{transform:rotateX(180deg)}
+.detras .solapa{z-index:1;filter:none}
+.detras .solapa i{background:var(--rojo2)}
+.sello{position:absolute;z-index:5;left:50%;top:58%;width:19%;aspect-ratio:1;margin:-9.5% 0 0 -9.5%;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#f4d58f,var(--oro) 50%,#99712c);box-shadow:0 4px 8px #0007,inset 0 0 0 5px #0000001a;display:grid;place-items:center;color:#6b4a14;font:700 clamp(24px,7vw,34px) var(--script);transition:transform .9s cubic-bezier(.5,-0.4,.7,1),opacity .4s .5s}
+.sinsello .sello{transform:translate(70%,150%) rotate(65deg) scale(1.15);opacity:0}
+.sale .cartita{transform:translateY(-72%)}
+#sobre.sale{transform:translateY(30%)}
+#pista{font:italic 20px var(--serif);color:#f3d9a8;margin:0;text-align:center;transition:opacity .4s}
+
+/* Carta */
+.hoja{width:100%;max-width:600px;margin:0 auto;background:var(--papel);color:var(--tinta);padding:clamp(28px,7vw,56px) clamp(22px,6vw,56px);font-size:clamp(17px,4.6vw,19px);line-height:1.6;border-radius:4px;box-sizing:border-box}
+.hoja p{margin:0 0 .8em}
+.hoja .saludo{font:700 1.9em/1.2 var(--script);color:var(--rojo);margin-bottom:.9em}
+.hoja .firma{font:600 1.5em/1.4 var(--script);color:var(--rojo);margin:1.2em 0 0;text-align:right}
+#lectura{padding-block:32px;text-align:center}
+#lectura .hoja{text-align:left;box-shadow:0 24px 60px #0009}
+#otra{margin-top:24px;background:none;border:1px solid var(--oro);color:#f3d9a8;border-radius:99px;padding:10px 24px;font:italic 17px var(--serif);cursor:pointer}
+
+/* Despliegue en tres partes */
+#pliegue{position:fixed;left:0;right:0;top:0;z-index:3;perspective:1600px;pointer-events:none}
+#pliegue .marco{position:relative;margin:0 auto;transform-style:preserve-3d;transition:transform 1s ease,opacity .5s}
+.tercio{position:absolute;left:0;width:100%;transform-style:preserve-3d;transition:transform 1.2s ease-in-out}
+.tercio>div{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--papel)}
+.tercio>.dorso{transform:rotateX(180deg);background:#efe5cf;backface-visibility:hidden;box-shadow:inset 0 0 30px #0001}
+.tercio .hoja{margin:0;max-width:none;border-radius:0}
+
+@media (prefers-reduced-motion:reduce){#sobre{animation:none}}
+</style>
+
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main>
+  <section id="escena">
+    <button id="sobre" aria-label="Abrir la carta para Silvi">
+      <div id="giro">
+        <div class="cara frente">
+          <div class="estampa"><svg viewBox="0 0 40 48" aria-hidden="true"><path fill="#1f5c45" d="M20 6 30 20H25L34 32H27L37 42H3L13 32H6L15 20H10Z"/><rect x="17" y="42" width="6" height="5" fill="#6b4a14"/><circle cx="20" cy="6" r="3.5" fill="#d9ae5f"/></svg></div>
+          <div class="para">Para Silvi<small>con mucho cariño, de Axel</small></div>
+        </div>
+        <div class="cara atras">
+          <div class="fondo"></div>
+          <div class="cartita"></div>
+          <div class="bolsillo"><i class="izq"></i><i class="der"></i><i class="abajo"></i></div>
+          <div class="solapa"><i></i></div>
+          <div class="sello">A</div>
+        </div>
+      </div>
+    </button>
+    <p id="pista">Toca el sobre para abrirlo</p>
+  </section>
+
+  <section id="lectura" hidden>
+    <article class="hoja" id="carta">
+      <p class="saludo">Querida Silvi:</p>
+      <p>Muchas gracias por este año. De verdad no puedo imaginar cómo habría sido sin ti. Saber que en cualquier momento puedo hablarte, que si te necesito puedo llamarte y que cuento con tu cariño es algo inmensamente importante para mí. Te amo de la manera más sincera posible, porque sé que eres la persona más tierna, dulce y sincera que existe en este mundo.</p>
+      <p>A veces no sé cómo expresar todo lo que pienso. Me gustaste durante mucho tiempo, y cada vez que volvemos a hablar recuerdo exactamente por qué. No dejo de pensar en el futuro, o en ese universo en el que por fin pueda verte, abrazarte y estar contigo. Este regalo no es solo una carta o un presente; es mi forma de poner en palabras lo que siento. En esta Navidad, mi mayor regalo es tenerte en mi vida y atesorar cada mensaje y cada conversación que compartimos.</p>
+      <p>Tuviste razón cuando dijiste que eras la dueña de mi corazón, y me alegra que sea así, porque no quisiera que nadie más ocupara ese lugar. Eres lo más especial e importante para mí, aun cuando todavía no nos hayamos visto en persona. Te prometo que cuando ese día llegue, será el más lindo que pueda regalarte.</p>
+      <p class="firma">Te amo mucho, Silvi.<br>Atte. Axel</p>
+    </article>
+    <button id="otra">Volver a abrir el sobre</button>
+  </section>
+  <div id="pliegue" aria-hidden="true"></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const sobre=$('sobre'),escena=$('escena'),lectura=$('lectura'),pista=$('pista'),pliegue=$('pliegue'),carta=$('carta');
+const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+let ocupado=false;
+
+sobre.addEventListener('click',async()=>{
+  if(ocupado)return; ocupado=true;
+  pista.style.opacity=0;
+  if(calma){mostrar();return}
+  sobre.classList.add('activo','volteando');
+  await espera(1400);
+  sobre.classList.add('volteado'); sobre.classList.remove('volteando');
+  await espera(350);
+  sobre.classList.add('sinsello');
+  await espera(1000);
+  sobre.classList.add('abierto');
+  await espera(500); sobre.classList.add('detras');
+  await espera(700);
+  sobre.classList.add('sale');
+  await espera(1500);
+  await desplegar();
+});
+
+async function desplegar(){
+  // medir la carta completa sin mostrarla
+  lectura.hidden=false; lectura.style.visibility='hidden';
+  escena.hidden=true;
+  scrollTo(0,0);
+  const r=carta.getBoundingClientRect(),W=r.width,H=r.height,h=H/3;
+  const escala=Math.min(1,(innerHeight-48)/H);
+  const marco=document.createElement('div');
+  marco.className='marco';
+  marco.style.cssText=`width:${W}px;height:${H}px;transform-origin:50% 0`;
+  const inicio=(innerHeight-H*escala)/2;
+  marco.style.transform=`translateY(${inicio}px) scale(${escala})`;
+  const partes=[0,1,2].map(i=>{
+    const t=document.createElement('div');
+    t.className='tercio';
+    t.style.cssText=`top:${i*h}px;height:${h+.5}px`;
+    const cara=document.createElement('div'),copia=carta.cloneNode(true);
+    copia.removeAttribute('id');
+    copia.style.cssText=`width:${W}px;height:${H}px;transform:translateY(${-i*h}px)`;
+    cara.append(copia); t.append(cara);
+    if(i!==1){const d=document.createElement('div');d.className='dorso';t.append(d)}
+    marco.append(t); return t;
+  });
+  const [a,,c]=partes;
+  a.style.transformOrigin='50% 100%'; a.style.transform='translateZ(2px) rotateX(-180deg)';
+  c.style.transformOrigin='50% 0'; c.style.transform='translateZ(1px) rotateX(180deg)';
+  pliegue.replaceChildren(marco);
+  await espera(600);
+  a.style.transform='rotateX(0deg)';
+  await espera(1000);
+  c.style.transform='rotateX(0deg)';
+  await espera(1400);
+  const arriba=carta.getBoundingClientRect().top;
+  marco.style.transform=`translateY(${arriba}px) scale(1)`;
+  await espera(1050);
+  lectura.style.visibility='';
+  pliegue.replaceChildren();
+}
+
+function mostrar(){escena.hidden=true;lectura.hidden=false;lectura.style.visibility='';scrollTo(0,0)}
+
+$('otra').addEventListener('click',()=>{
+  lectura.hidden=true; escena.hidden=false;
+  sobre.className=''; pista.style.opacity=1; ocupado=false;
+  scrollTo(0,0);
+});
+
+// nieve
+const cv=$('nieve'),cx=cv.getContext('2d');
+let copos=[];
+function medir(){cv.width=innerWidth;cv.height=innerHeight;
+  copos=Array.from({length:Math.min(90,innerWidth/10)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.6,v:Math.random()*.5+.2}))}
+function nevar(t){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,250,240,.55)';
+  for(const f of copos){if(!calma){f.y+=f.v;f.x+=Math.sin(t/1500+f.r*9)*.2;if(f.y>cv.height)f.y=-4}
+    cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
+  if(!calma)requestAnimationFrame(nevar)}
+addEventListener('resize',()=>{medir();if(calma)nevar(0)});
+medir();nevar(0);
+</script>
+
+</body></html>
